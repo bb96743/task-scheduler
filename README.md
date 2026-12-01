@@ -1,10 +1,10 @@
 # 分布式任务调度中心
 
-[![演示预览：注册任务 → 分片并行 → 失败重试链](docs/demo/preview.gif)](https://github.com/bb96743/task-scheduler/blob/main/docs/demo/demo-preview.mp4)
+[![演示预览：注册任务 → 分片并行 → 失败重试链](docs/demo/preview.gif)](https://bb96743.github.io/task-scheduler/demo.html)
 
-> ▶ **[在线观看完整演示（3 分 18 秒）](https://github.com/bb96743/task-scheduler/blob/main/docs/demo/demo-preview.mp4)**
+> ▶ **[在线观看完整演示（3 分 18 秒，打开即播放）](https://bb96743.github.io/task-scheduler/demo.html)**
 > 覆盖四个场景：**注册任务 → 立即执行/分片并行 → 失败重试链 → 告警记录**
-> 无配音版，画面底部有步骤字幕；需要清晰画面可下载 [高清版 1440×900](docs/demo/demo-task-scheduler.mp4)
+> 无配音版，画面底部有步骤字幕；也可下载 [高清版 1440×900](docs/demo/demo-task-scheduler.mp4)
 
 一套可运行、可演示、可验收的分布式定时任务调度中心，解决"定时任务散落各系统、重复执行、失败无人知"的问题。
 
