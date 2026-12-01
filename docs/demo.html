@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分布式任务调度中心 · 演示视频</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(1200px 600px at 50% -10%, #1b2438 0%, #0d1117 55%, #090c10 100%);
+    color: #e6edf3;
+    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px 64px;
+  }
+  header { text-align: center; max-width: 900px; margin-bottom: 26px; }
+  h1 { margin: 0 0 10px; font-size: 26px; font-weight: 650; letter-spacing: .5px; }
+  .sub { margin: 0; color: #9aa8b8; font-size: 15px; line-height: 1.7; }
+  .badges { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .badge {
+    font-size: 12.5px; padding: 5px 11px; border-radius: 999px;
+    background: rgba(88,166,255,.12); color: #79c0ff;
+    border: 1px solid rgba(88,166,255,.28);
+  }
+  .player-wrap {
+    width: 100%; max-width: 1180px;
+    background: #000; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.07);
+  }
+  video { display: block; width: 100%; height: auto; background: #000; }
+  .meta {
+    width: 100%; max-width: 1180px; margin-top: 18px;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 14px; flex-wrap: wrap; color: #8b98a8; font-size: 14px;
+  }
+  .meta a {
+    color: #58a6ff; text-decoration: none;
+    border: 1px solid rgba(88,166,255,.35); padding: 7px 14px; border-radius: 8px;
+    transition: background .15s;
+  }
+  .meta a:hover { background: rgba(88,166,255,.13); }
+  footer { margin-top: 34px; color: #61707f; font-size: 13px; text-align: center; line-height: 1.8; }
+  footer a { color: #7d8a99; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>分布式任务调度中心 · 演示视频</h1>
+    <p class="sub">
+      3 分 18 秒，无配音版（画面底部有步骤字幕）。<br>
+      四个场景：注册任务 → 立即执行 / 分片并行 → 失败重试链 → 告警记录
+    </p>
+    <div class="badges">
+      <span class="badge">Spring Boot 3.5</span>
+      <span class="badge">数据库唯一约束去重</span>
+      <span class="badge">分片并行</span>
+      <span class="badge">指数退避重试</span>
+      <span class="badge">告警去重</span>
+    </div>
+  </header>
+
+  <div class="player-wrap">
+    <video id="player" controls autoplay muted loop playsinline preload="metadata"
+           poster="">
+      <source src="./demo/demo-task-scheduler.mp4" type="video/mp4">
+      你的浏览器不支持 HTML5 视频，请
+      <a href="./demo/demo-task-scheduler.mp4">下载观看</a>。
+    </video>
+  </div>
+
+  <div class="meta">
+    <span>1440×900 · H.264 · 25fps · 3:18</span>
+    <span>
+      <a href="./demo/demo-task-scheduler.mp4">下载高清版</a>
+      <a href="https://github.com/bb96743/task-scheduler">返回仓库</a>
+    </span>
+  </div>
+
+  <footer>
+    声音默认关闭（无配音版）；点击播放器左下角喇叭可开启。<br>
+    源码与文档：<a href="https://github.com/bb96743/task-scheduler">github.com/bb96743/task-scheduler</a>
+  </footer>
+
+  <script>
+    // 部分浏览器会阻止带声音的自动播放；这里兜底：静音自动播放
+    const v = document.getElementById('player');
+    v.muted = true;
+    const tryPlay = () => v.play().catch(() => {});
+    tryPlay();
+    v.addEventListener('canplay', tryPlay, { once: true });
+  </script>
+</body>
+</html>
